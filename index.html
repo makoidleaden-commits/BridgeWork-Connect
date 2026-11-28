@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BridgeWork Connect | Local Experience & Professional Networks (SDGs 8, 10 & 17)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --brand-navy: #0F172A;
+      --brand-slate: #1E293B;
+      --accent-teal: #0D9488;
+      --accent-teal-hover: #0F766E;
+      --accent-amber: #D97706;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-subtle: #E2E8F0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .view-panel {
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .credential-watermark {
+      background-color: #ffffff;
+      background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #printable-dossier,
+      #printable-dossier * {
+        visibility: visible;
+      }
+      #printable-dossier {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-stack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 border-b border-slate-800 shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 lg:h-16 gap-3">
+        
+        <!-- Brand Identity & SDG Badge -->
+        <div class="flex items-center justify-between">
+          <button onclick="navigateTo('overview')" class="flex items-center gap-3 text-left group focus:outline-none">
+            <div class="w-9 h-9 rounded-xl bg-teal-500 text-slate-950 flex items-center justify-center font-extrabold shadow-sm group-hover:bg-teal-400 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-bold text-lg tracking-tight text-white block leading-none">
+                BridgeWork <span class="text-teal-400">Connect</span>
+              </span>
+              <span class="text-[11px] text-slate-400 font-medium">Track 3: Local Experience & Networks</span>
+            </div>
+          </button>
+
+          <div class="flex items-center gap-1.5 bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-full text-xs font-medium text-teal-300 lg:ml-4">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+            <span>SDGs 8, 10 & 17</span>
+          </div>
+        </div>
+
+        <!-- View Switcher Navigation -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" aria-label="Main Navigation">
+          <button onclick="navigateTo('overview')" id="tab-overview" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-slate-800 text-teal-400 border border-slate-700">
+            1. Overview & Impact
+          </button>
+          <button onclick="navigateTo('fellowships')" id="tab-fellowships" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition whitespace-nowrap flex items-center gap-1.5">
+            <span>2. Micro-Fellowships</span>
+            <span id="badge-fellowship-count" class="bg-teal-500/20 text-teal-300 text-[10px] px-1.5 py-0.5 rounded font-bold">5</span>
+          </button>
+          <button onclick="navigateTo('mentorship')" id="tab-mentorship" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition whitespace-nowrap">
+            3. 1-on-1 Mentorship
+          </button>
+          <button onclick="navigateTo('passport')" id="tab-passport" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition whitespace-nowrap flex items-center gap-1.5">
+            <span>4. Local Experience Passport</span>
+            <span class="bg-amber-500/20 text-amber-300 text-[10px] px-1.5 py-0.5 rounded font-semibold">Employer View</span>
+          </button>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: OVERVIEW & SDG 8/10/17 IMPACT DASHBOARD                     -->
+    <!-- =================================================================== -->
+    <section id="view-overview" class="view-panel space-y-8">
+      
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 rounded-2xl p-6 sm:p-10 lg:p-12 text-white shadow-xl border border-slate-800 relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-72 h-72 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-3xl relative z-10 space-y-5">
+          <div class="inline-flex items-center gap-2 bg-teal-500/15 border border-teal-500/30 text-teal-300 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+            <span>ILO Mini-Hackathon • Track 3 Solution</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Breaking the "No Local Experience, No Job" Paradox.
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Skilled refugees have the technical expertise employers need, yet get filtered out due to unfamiliar foreign company names and missing local referrals. <strong>BridgeWork Connect</strong> pairs displaced professionals with paid 2-to-4-week micro-fellowships and local industry mentors—turning delivered sprints into verified local references.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="navigateTo('fellowships')" class="px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm shadow-lg shadow-teal-500/20 transition flex items-center gap-2">
+              <span>Explore Micro-Fellowships</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+            </button>
+            <button onclick="navigateTo('mentorship')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-sm transition flex items-center gap-2">
+              <span>Book a 1-on-1 Mentor</span>
+            </button>
+            <button onclick="openPostFellowshipModal()" class="px-5 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 font-semibold text-sm transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+              <span>Employer: Post a Micro-Fellowship</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live SDG 8, 10 & 17 Impact Counters -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Live Ecosystem Impact Metrics</h2>
+          <span class="text-xs font-medium text-slate-500">Updated dynamically as fellowships & mentor sessions are logged</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Counter 1 -->
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">SDG 8 • Decent Work</span>
+              <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
+            </div>
+            <p id="stat-fellowships-completed" class="text-3xl font-extrabold text-slate-900 mt-3">142</p>
+            <p class="text-xs font-semibold text-slate-700 mt-1">Micro-Fellowships Completed</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Paid 2–4 week host sprints delivered</p>
+          </div>
+
+          <!-- Counter 2 -->
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded">SDG 10 • Equity</span>
+              <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
+            </div>
+            <p id="stat-mentor-sessions" class="text-3xl font-extrabold text-slate-900 mt-3">386</p>
+            <p class="text-xs font-semibold text-slate-700 mt-1">1-on-1 Mentor Sessions Logged</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">CV localization, mock interviews & referrals</p>
+          </div>
+
+          <!-- Counter 3 -->
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded">Placement Outcome</span>
+              <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" /></svg>
+            </div>
+            <p id="stat-conversion-rate" class="text-3xl font-extrabold text-slate-900 mt-3">64%</p>
+            <p class="text-xs font-semibold text-slate-700 mt-1">Fellowship-to-Hire Rate</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Converted to full-time or retainer roles</p>
+          </div>
+
+          <!-- Counter 4 -->
+          <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded">SDG 17 • Partnerships</span>
+              <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" /></svg>
+            </div>
+            <p id="stat-partner-companies" class="text-3xl font-extrabold text-slate-900 mt-3">38</p>
+            <p class="text-xs font-semibold text-slate-700 mt-1">Host Hiring Partners</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Kenyan & remote tech, finance & NGO teams</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Pillar Mechanism Breakdown -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 font-bold flex items-center justify-center mb-4">01</div>
+            <h3 class="text-base font-bold text-slate-900">Paid "Try-Before-You-Hire" Sprints</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Employers scope real 2-to-4-week deliverables with stipend support. Refugees gain immediate local workplace experience and income without 6-month hiring bottlenecks.
+            </p>
+          </div>
+          <button onclick="navigateTo('fellowships')" class="mt-5 text-xs font-bold text-teal-700 hover:text-teal-600 flex items-center gap-1">
+            <span>Browse active sprints</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 font-bold flex items-center justify-center mb-4">02</div>
+            <h3 class="text-base font-bold text-slate-900">Structured 1-on-1 Industry Mentorship</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Senior professionals in Nairobi and across East Africa help candidates translate foreign CVs into local market terms, practice interviews, and unlock warm referrals.
+            </p>
+          </div>
+          <button onclick="navigateTo('mentorship')" class="mt-5 text-xs font-bold text-amber-700 hover:text-amber-600 flex items-center gap-1">
+            <span>Meet vetted mentors</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 font-bold flex items-center justify-center mb-4">03</div>
+            <h3 class="text-base font-bold text-slate-900">Verified Local Reference Dossier</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Completed fellowships and mentor sessions auto-populate a shareable Local Experience Passport backed by named local supervisors—eliminating referral gatekeeping.
+            </p>
+          </div>
+          <button onclick="navigateTo('passport')" class="mt-5 text-xs font-bold text-slate-800 hover:text-teal-700 flex items-center gap-1">
+            <span>Inspect candidate dossier</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Candidate Pipeline Snapshot -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Your Active Candidate Pipeline (<span id="overview-cand-name">Tariq Al-Mansoor</span>)</h3>
+            <p class="text-xs text-slate-500">Live status of your micro-fellowship applications and mentorship endorsements</p>
+          </div>
+          <button onclick="navigateTo('passport')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition self-start sm:self-auto">
+            Open Full Passport View
+          </button>
+        </div>
+
+        <div id="pipeline-summary-list" class="divide-y divide-slate-100 mt-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: MICRO-FELLOWSHIPS MARKETPLACE                               -->
+    <!-- =================================================================== -->
+    <section id="view-fellowships" class="view-panel hidden space-y-6">
+      
+      <!-- Header & Employer CTA -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Try-Before-You-Hire Sprints</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Micro-Fellowships Marketplace</h2>
+          <p class="text-sm text-slate-600 mt-1">Scoped 2-to-4-week paid projects with vetted host companies. Deliver a real project and earn a verified local supervisor reference.</p>
+        </div>
+        <button onclick="openPostFellowshipModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start md:self-auto shrink-0">
+          <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+          <span>Post a Micro-Fellowship</span>
+        </button>
+      </div>
+
+      <!-- Search & Domain Filter Bar -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row gap-4 justify-between">
+        <!-- Domain Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="domain-filter-group">
+          <button onclick="setDomainFilter('All')" data-domain="All" class="domain-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition">
+            All Tracks
+          </button>
+          <button onclick="setDomainFilter('Software & Data')" data-domain="Software & Data" class="domain-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Software & Data
+          </button>
+          <button onclick="setDomainFilter('Finance & Ops')" data-domain="Finance & Ops" class="domain-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Finance & Ops
+          </button>
+          <button onclick="setDomainFilter('Engineering')" data-domain="Engineering" class="domain-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Engineering
+          </button>
+          <button onclick="setDomainFilter('Marketing & Growth')" data-domain="Marketing & Growth" class="domain-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Marketing & Growth
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-72">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+          <input type="text" id="fellowship-search" oninput="renderFellowships()" placeholder="Search skills, company, location..."
+            class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Fellowships Grid -->
+      <div id="fellowships-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: 1-ON-1 INDUSTRY MENTORSHIP & REFERRALS                      -->
+    <!-- =================================================================== -->
+    <section id="view-mentorship" class="view-panel hidden space-y-6">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Social Capital & Warm Referrals</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">1-on-1 Industry Mentorship Directory</h2>
+          <p class="text-sm text-slate-600 mt-1">Book a focused 45-minute session with senior practitioners in Nairobi and remotely to localize your CV, practice interviews, and earn a verified Peer Competency Endorsement.</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl text-xs text-amber-900 font-medium">
+          <strong>Tip:</strong> Completed sessions unlock a Peer Endorsement directly on your Passport.
+        </div>
+      </div>
+
+      <!-- Mentors Grid -->
+      <div id="mentors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: CANDIDATE LOCAL EXPERIENCE PASSPORT (EMPLOYER-READY VIEW)   -->
+    <!-- =================================================================== -->
+    <section id="view-passport" class="view-panel hidden max-w-4xl mx-auto space-y-6">
+      
+      <!-- Employer Action Toolbar -->
+      <div class="bg-teal-50 border border-teal-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-teal-950">Employer-Ready Local Experience Dossier</h3>
+            <p class="text-xs text-teal-800">Displays verified Kenyan/regional micro-fellowship deliverables, supervisor sign-offs, and mentor endorsements.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="toggleEditProfilePanel()" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold shadow-sm transition">
+            Edit Profile
+          </button>
+          <button onclick="copyPassportUrl()" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+            <span>Copy Share Link</span>
+          </button>
+          <button onclick="window.print()" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition">
+            Print Dossier
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Inline Candidate Profile Editor -->
+      <div id="edit-profile-panel" class="hidden bg-white rounded-2xl border border-slate-300 p-6 shadow-md space-y-4 no-print">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="text-sm font-bold text-slate-900">Customize Candidate Profile</h3>
+          <button onclick="toggleEditProfilePanel()" class="text-xs text-slate-500 hover:text-slate-800">Close ✕</button>
+        </div>
+        <form id="profile-edit-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+            <input type="text" id="edit-name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Target Role / Headline</label>
+            <input type="text" id="edit-role" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Current Location</label>
+            <input type="text" id="edit-location" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Years of Experience & Origin Context</label>
+            <input type="text" id="edit-exp" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Core Skills (comma-separated)</label>
+            <input type="text" id="edit-skills" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Executive Summary</label>
+            <textarea id="edit-bio" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required></textarea>
+          </div>
+          <div class="sm:col-span-2 flex justify-end gap-2">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">
+              Save Profile Changes
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- OFFICIAL PRINTABLE PASSPORT DOSSIER -->
+      <div id="printable-dossier" class="credential-watermark rounded-2xl border-2 border-slate-300 shadow-xl overflow-hidden bg-white">
+        
+        <!-- Top Banner -->
+        <div class="bg-slate-900 text-white px-6 py-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-teal-500">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-teal-500 text-slate-950 flex items-center justify-center font-extrabold">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-bold text-lg tracking-tight">BRIDGEWORK LOCAL EXPERIENCE PASSPORT</h2>
+              <p class="text-xs text-slate-300">Verified Host Sprint Deliverables & Local Professional Endorsements</p>
+            </div>
+          </div>
+
+          <div class="sm:text-right">
+            <span class="inline-flex items-center gap-1.5 bg-teal-500 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full uppercase">
+              ✓ Local Reference Verified
+            </span>
+            <p class="font-mono-code text-xs text-slate-300 mt-1.5">Dossier ID: <strong class="text-white">BWC-NBO-7741</strong></p>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="p-6 sm:p-8 space-y-8 bg-white/95">
+          
+          <!-- Identity Header -->
+          <div class="flex flex-col md:flex-row justify-between gap-6 pb-6 border-b border-slate-200">
+            <div class="space-y-2.5 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 id="dossier-name" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Tariq Al-Mansoor</h1>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Immediate Work Readiness</span>
+              </div>
+              <p id="dossier-role" class="text-base sm:text-lg font-semibold text-teal-700">Senior Data & Operations Analyst</p>
+              <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm text-slate-600">
+                <span>📍 <strong id="dossier-location" class="font-medium text-slate-800">Nairobi, Kenya (Kilimani / Remote)</strong></span>
+                <span>💼 <strong id="dossier-exp" class="font-medium text-slate-800">7 Years Experience (Supply Chain & FinTech)</strong></span>
+              </div>
+              <p id="dossier-bio" class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
+                Experienced operations and BI analyst specializing in SQL data pipelines, inventory forecasting, and KPI automation. Proven track record delivering local Kenyan micro-fellowship projects with verified supervisor sign-offs.
+              </p>
+              <!-- Skill Tags -->
+              <div id="dossier-skills" class="flex flex-wrap gap-1.5 pt-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Trust Summary Card -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-center items-center text-center min-w-[200px] shrink-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Local Trust Signals</span>
+              <div class="my-2 flex items-center gap-4">
+                <div>
+                  <span id="dossier-sprint-count" class="text-3xl font-extrabold text-slate-900 block">2</span>
+                  <span class="text-[11px] text-slate-500">Host Sprints</span>
+                </div>
+                <div class="h-8 w-px bg-slate-200"></div>
+                <div>
+                  <span id="dossier-endorsement-count" class="text-3xl font-extrabold text-teal-700 block">2</span>
+                  <span class="text-[11px] text-slate-500">Endorsements</span>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                100% Deliverable Sign-Off
+              </span>
+            </div>
+          </div>
+
+          <!-- Section A: Verified Local Micro-Fellowships & Host References -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800">Verified Local Micro-Fellowships & Supervisor Sign-Offs</h3>
+              <span class="text-xs text-slate-500">Replaces traditional local reference checks</span>
+            </div>
+
+            <div id="dossier-fellowships-list" class="space-y-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Section B: Peer & Mentor Competency Endorsements -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800">1-on-1 Industry Mentor Endorsements</h3>
+              <button onclick="navigateTo('mentorship')" class="text-xs font-semibold text-teal-700 hover:underline no-print">+ Request another endorsement</button>
+            </div>
+
+            <div id="dossier-endorsements-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Verification Footer -->
+          <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
+            <div>
+              <strong class="text-slate-800">Public Verification URL:</strong>
+              <span id="dossier-share-url" class="font-mono-code text-teal-700 ml-1">https://bridgework.connect/passport/BWC-NBO-7741</span>
+            </div>
+            <div>
+              <span>Aligned with UN SDGs 8, 10 & 17</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: APPLY TO MICRO-FELLOWSHIP & SUBMIT PITCH                     -->
+  <!-- ===================================================================== -->
+  <div id="modal-apply" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden animate-[fadeSlideIn_0.2s_ease-out]">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Micro-Fellowship Application</span>
+          <h3 id="apply-modal-title" class="text-lg font-bold">Apply to Sprint</h3>
+        </div>
+        <button onclick="closeModal('modal-apply')" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+
+      <form id="apply-fellowship-form" class="p-6 space-y-4">
+        <input type="hidden" id="apply-fellowship-id" />
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-700 space-y-1">
+          <p><strong class="text-slate-900">Host Organization:</strong> <span id="apply-modal-company"></span></p>
+          <p><strong class="text-slate-900">Stipend & Duration:</strong> <span id="apply-modal-stipend"></span></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-1.5">Your 3-Sentence Deliverable Pitch <span class="text-rose-500">*</span></label>
+          <textarea id="apply-pitch-text" rows="4" required placeholder="Explain how your past experience directly equips you to deliver this project within the sprint timeline..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-1.5">Earliest Start Availability</label>
+          <select id="apply-availability" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="Immediate (Within 48 Hours)">Immediate (Within 48 Hours)</option>
+            <option value="Next Monday">Next Monday</option>
+            <option value="Within 2 Weeks">Within 2 Weeks</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5 border-t border-slate-100">
+          <button type="button" onclick="closeModal('modal-apply')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold shadow-sm">
+            Submit Sprint Pitch
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: EMPLOYER POST A NEW MICRO-FELLOWSHIP                         -->
+  <!-- ===================================================================== -->
+  <div id="modal-post-fellowship" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden animate-[fadeSlideIn_0.2s_ease-out]">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Hiring Partner Portal</span>
+          <h3 class="text-lg font-bold">Post a Scoped Micro-Fellowship</h3>
+        </div>
+        <button onclick="closeModal('modal-post-fellowship')" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+
+      <form id="post-fellowship-form" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-800 mb-1">Sprint Role Title *</label>
+            <input type="text" id="new-fel-title" required placeholder="e.g., Supply Chain SQL Analyst"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-800 mb-1">Company / Organization *</label>
+            <input type="text" id="new-fel-company" required placeholder="e.g., Savannah Logistics Ltd"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-800 mb-1">Domain *</label>
+            <select id="new-fel-domain" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+              <option value="Software & Data">Software & Data</option>
+              <option value="Finance & Ops">Finance & Ops</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Marketing & Growth">Marketing & Growth</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-800 mb-1">Duration *</label>
+            <select id="new-fel-duration" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+              <option value="2 Weeks">2 Weeks</option>
+              <option value="3 Weeks" selected>3 Weeks</option>
+              <option value="4 Weeks">4 Weeks</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-800 mb-1">Stipend *</label>
+            <input type="text" id="new-fel-stipend" required value="KES 45,000 ($350)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-1">Scoped Deliverable & Outcomes *</label>
+          <textarea id="new-fel-deliverable" rows="3" required placeholder="Describe the concrete artifact the fellow will deliver by the end of the sprint..."
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-1">Required Skills (comma-separated) *</label>
+          <input type="text" id="new-fel-skills" required placeholder="e.g., SQL, Python, PowerBI"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('modal-post-fellowship')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+            Publish Micro-Fellowship
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: BOOK 1-ON-1 MENTORSHIP & REQUEST ENDORSEMENT                 -->
+  <!-- ===================================================================== -->
+  <div id="modal-mentor" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden animate-[fadeSlideIn_0.2s_ease-out]">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">1-on-1 Industry Mentorship</span>
+          <h3 id="mentor-modal-name" class="text-lg font-bold">Book Session</h3>
+        </div>
+        <button onclick="closeModal('modal-mentor')" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+
+      <form id="book-mentor-form" class="p-6 space-y-4">
+        <input type="hidden" id="mentor-modal-id" />
+        <p id="mentor-modal-role" class="text-xs font-semibold text-teal-700 bg-teal-50 px-3 py-2 rounded-lg border border-teal-200"></p>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-1">Session Focus Area *</label>
+          <select id="mentor-session-topic" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="CV Localization & Portfolio Review">CV Localization & Portfolio Review</option>
+            <option value="Technical Mock Interview & Rubric Check">Technical Mock Interview & Rubric Check</option>
+            <option value="Warm Hiring Partner Introduction">Warm Hiring Partner Introduction</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-800 mb-1">Preferred Time Slot (EAT) *</label>
+          <select id="mentor-session-slot" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="Tomorrow • 10:00 AM EAT">Tomorrow • 10:00 AM EAT</option>
+            <option value="Tomorrow • 4:30 PM EAT">Tomorrow • 4:30 PM EAT</option>
+            <option value="Thursday • 2:00 PM EAT">Thursday • 2:00 PM EAT</option>
+          </select>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start gap-2.5">
+          <input type="checkbox" id="mentor-request-endorsement" checked class="mt-1 rounded text-teal-600" />
+          <label for="mentor-request-endorsement" class="text-xs text-amber-950 leading-relaxed cursor-pointer">
+            <strong>Simulate Completed Session & Peer Endorsement:</strong> Immediately log this session and append the mentor's verified competency endorsement to your Local Experience Passport for demo review.
+          </label>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('modal-mentor')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold shadow-sm">
+            Confirm Session & Unlock Endorsement
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-800">BridgeWork Connect</strong> — Unlocking Displaced Talent: Pathways for Skilled Refugees (Track 3)
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <span>SDG 8: Decent Work</span>
+        <span>•</span>
+        <span>SDG 10: Reduced Inequalities</span>
+        <span>•</span>
+        <span>SDG 17: Partnerships</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT STATE & INTERACTIVE LOGIC                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // Initial Application State
+    const state = {
+      activeTab: 'overview',
+      domainFilter: 'All',
+      metrics: {
+        fellowshipsCompleted: 142,
+        mentorSessions: 386,
+        conversionRate: 64,
+        partnerCompanies: 38
+      },
+      candidate: {
+        name: "Tariq Al-Mansoor",
+        role: "Senior Data & Operations Analyst",
+        location: "Nairobi, Kenya (Kilimani / Remote)",
+        experience: "7 Years Experience (Supply Chain & FinTech)",
+        bio: "Experienced operations and BI analyst specializing in SQL data pipelines, inventory forecasting, and KPI automation. Proven track record delivering local Kenyan micro-fellowship projects with verified supervisor sign-offs.",
+        skills: ["SQL & PostgreSQL", "Python (Pandas)", "PowerBI", "Supply Chain Ops", "Financial Reconciliation", "KPI Dashboards"],
+        appliedFellowships: [
+          {
+            id: "fel-101",
+            title: "Cold-Chain Inventory Forecasting Sprint",
+            company: "Twiga Supply Analytics",
+            duration: "3 Weeks",
+            status: "Completed & Signed Off",
+            date: "Oct 2026"
+          },
+          {
+            id: "fel-102",
+            title: "Mobile Money Reconciliation Audit",
+            company: "Kilimani FinTech Hub",
+            duration: "2 Weeks",
+            status: "Completed & Signed Off",
+            date: "Nov 2026"
+          }
+        ],
+        completedSprints: [
+          {
+            title: "Cold-Chain Inventory Forecasting Sprint",
+            company: "Twiga Supply Analytics (Nairobi)",
+            duration: "3 Weeks • Completed Oct 2026",
+            supervisor: "Grace Mwangi, Head of Supply Chain Analytics",
+            quote: "Tariq built an automated SQL & PowerBI spoilage tracker that cut regional warehouse stockouts by 18% within two weeks. Highly recommended for senior analyst roles."
+          },
+          {
+            title: "Mobile Money Reconciliation Audit",
+            company: "Kilimani FinTech Hub (Nairobi)",
+            duration: "2 Weeks • Completed Nov 2026",
+            supervisor: "Samuel Kamau, VP of Operations",
+            quote: "Exceptional attention to detail. Tariq reconciled 45,000+ M-Pesa settlement rows and documented clear SOPs for our junior finance associates."
+          }
+        ],
+        endorsements: [
+          {
+            mentorName: "Wanjiku Njoroge",
+            mentorTitle: "Lead Data Engineer • Safaricom Innovation Lab",
+            topic: "Technical Architecture & SQL Review",
+            quote: "Verified Tariq's query optimization and data modeling skills during a 1-on-1 technical review. Fully ready for senior BI roles in East Africa."
+          },
+          {
+            mentorName: "David Ochieng",
+            mentorTitle: "Operations Director • Nairobi Civic Data",
+            topic: "CV Localization & Executive Interview Prep",
+            quote: "Strong communicator with deep operational maturity. Translated complex regional logistics metrics into clear business outcomes."
+          }
+        ]
+      },
+      fellowships: [
+        {
+          id: "fel-201",
+          title: "M-Pesa Merchant Churn Prediction Model",
+          company: "Kilimani FinTech Hub",
+          location: "Nairobi (Hybrid)",
+          domain: "Software & Data",
+          duration: "4 Weeks",
+          stipend: "KES 60,000 ($465)",
+          conversionChance: "High Full-Time Conversion",
+          deliverable: "Build and validate a Python/SQL churn scoring script on anonymized SME merchant transaction logs with an executive summary dashboard.",
+          skills: ["Python", "SQL", "Data Modeling", "FinTech"]
+        },
+        {
+          id: "fel-202",
+          title: "Regional Agro-Logistics Route Optimization",
+          company: "Twiga Supply Analytics",
+          location: "Nairobi, Kenya",
+          domain: "Finance & Ops",
+          duration: "3 Weeks",
+          stipend: "KES 48,000 ($370)",
+          conversionChance: "Contract Extension Eligible",
+          deliverable: "Audit last-mile delivery fuel and routing variances across 4 peri-urban depots and propose a consolidated dispatch schedule.",
+          skills: ["Excel Modeling", "Logistics Ops", "Variance Analysis"]
+        },
+        {
+          id: "fel-203",
+          title: "Solar Micro-Grid Telemetry QA & CAD Review",
+          company: "Mara Renewable Tech",
+          location: "Remote / Nakuru",
+          domain: "Engineering",
+          duration: "3 Weeks",
+          stipend: "KES 55,000 ($425)",
+          conversionChance: "High Full-Time Conversion",
+          deliverable: "Review inverter load schematics and validate field IoT voltage logs for 12 rural off-grid clinic installations.",
+          skills: ["Electrical/Civil CAD", "IoT Telemetry", "QA Testing"]
+        },
+        {
+          id: "fel-204",
+          title: "B2B SaaS Employer Onboarding Funnel",
+          company: "Safaricom Innovation Lab",
+          location: "Nairobi (Hybrid)",
+          domain: "Marketing & Growth",
+          duration: "2 Weeks",
+          stipend: "KES 38,000 ($295)",
+          conversionChance: "Retainer Eligible",
+          deliverable: "Design and A/B test a LinkedIn & email acquisition sequence targeting East African SME HR directors, complete with GA4 attribution.",
+          skills: ["B2B Growth", "GA4 Analytics", "Copywriting"]
+        },
+        {
+          id: "fel-205",
+          title: "Public Health Open-Data API Connector",
+          company: "Nairobi Civic Data",
+          location: "Remote",
+          domain: "Software & Data",
+          duration: "3 Weeks",
+          stipend: "KES 50,000 ($385)",
+          conversionChance: "High Full-Time Conversion",
+          deliverable: "Develop a lightweight Node.js/REST ETL connector normalizing county clinic stock reports into a clean JSON schema.",
+          skills: ["Node.js", "REST APIs", "JSON", "PostgreSQL"]
+        }
+      ],
+      mentors: [
+        {
+          id: "men-1",
+          name: "Wanjiku Njoroge",
+          role: "Lead Data Engineer",
+          company: "Safaricom Innovation Lab",
+          location: "Nairobi, Kenya",
+          domain: "Software & Data",
+          sessionsGiven: 42,
+          availability: "2 slots this week",
+          tags: ["Data Engineering", "Technical Interviews", "Hiring Manager"],
+          endorsementText: "Demonstrated production-grade SQL and data pipeline architecture during our 1-on-1 technical deep dive. Strongly endorse for immediate placement."
+        },
+        {
+          id: "men-2",
+          name: "Peter Mutua, CPA",
+          role: "VP of Finance & Risk",
+          company: "Amani Capital East Africa",
+          location: "Nairobi / Remote",
+          domain: "Finance & Ops",
+          sessionsGiven: 31,
+          availability: "3 slots this week",
+          tags: ["IFRS & Audit", "FinTech Ops", "Warm Referrals"],
+          endorsementText: "Confirmed strong financial reconciliation discipline and mastery of East African regulatory & operational reporting standards."
+        },
+        {
+          id: "men-3",
+          name: "Eng. Amina Abdullahi",
+          role: "Senior Infrastructure Lead",
+          company: "Mara Renewable Tech",
+          location: "Nairobi, Kenya",
+          domain: "Engineering",
+          sessionsGiven: 27,
+          availability: "1 slot this week",
+          tags: ["Renewable Energy", "Project Management", "NCA/EBK Codes"],
+          endorsementText: "Verified strong engineering diagnostic capability and practical site quality assurance methodology aligned with regional standards."
+        },
+        {
+          id: "men-4",
+          name: "Kevin Omondi",
+          role: "Head of Growth & Partnerships",
+          company: "Kibo Digital Ventures",
+          location: "Remote",
+          domain: "Marketing & Growth",
+          sessionsGiven: 35,
+          availability: "4 slots this week",
+          tags: ["B2B Demand Gen", "CV Localization", "Startup Hiring"],
+          endorsementText: "Reviewed candidate's growth portfolio and go-to-market framing; localized messaging is sharp, metrics-driven, and employer-ready."
+        },
+        {
+          id: "men-5",
+          name: "Grace Mwangi",
+          role: "Head of Supply Chain Analytics",
+          company: "Twiga Supply Analytics",
+          location: "Nairobi, Kenya",
+          domain: "Finance & Ops",
+          sessionsGiven: 49,
+          availability: "2 slots this week",
+          tags: ["Supply Chain", "BI Dashboards", "Fellowship Host"],
+          endorsementText: "Exceptional analytical rigor and stakeholder communication. Able to turn raw operational logs into immediate cost-saving actions."
+        },
+        {
+          id: "men-6",
+          name: "Brian Kiprop",
+          role: "Staff Full-Stack Architect",
+          company: "Nairobi Civic Data",
+          location: "Remote",
+          domain: "Software & Data",
+          sessionsGiven: 38,
+          availability: "2 slots this week",
+          tags: ["System Design", "Node & React", "Open Source"],
+          endorsementText: "Validated clean code structure, API security awareness, and strong collaborative communication during mock system design."
+        }
+      ]
+    };
+
+    // Navigation Controller
+    function navigateTo(tabName) {
+      state.activeTab = tabName;
+
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-slate-800', 'text-teal-400', 'border', 'border-slate-700', 'font-semibold');
+        btn.classList.add('text-slate-300', 'font-medium');
+      });
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-300', 'font-medium');
+        activeBtn.classList.add('bg-slate-800', 'text-teal-400', 'border', 'border-slate-700', 'font-semibold');
+      }
+
+      if (tabName === 'overview') renderOverview();
+      if (tabName === 'fellowships') renderFellowships();
+      if (tabName === 'mentorship') renderMentors();
+      if (tabName === 'passport') renderPassport();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toast Notification
+    function triggerToast(message, accent = 'teal') {
+      const stack = document.getElementById('toast-stack');
+      const item = document.createElement('div');
+      const borderColor = accent === 'amber' ? 'border-amber-500' : 'border-teal-500';
+      const iconColor = accent === 'amber' ? 'text-amber-400' : 'text-teal-400';
+
+      item.className = `pointer-events-auto bg-slate-900 text-white px-4 py-3 rounded-xl border-l-4 ${borderColor} shadow-xl flex items-start gap-2.5 text-xs sm:text-sm font-medium transition-all duration-300`;
+      item.innerHTML = `
+        <svg class="w-4 h-4 ${iconColor} shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>${message}</span>
+      `;
+      stack.appendChild(item);
+
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(8px)';
+        setTimeout(() => item.remove(), 300);
+      }, 3400);
+    }
+
+    // Modal Helpers
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openPostFellowshipModal() {
+      document.getElementById('modal-post-fellowship').classList.remove('hidden');
+    }
+
+    // Render View 1: Overview & Pipeline
+    function renderOverview() {
+      document.getElementById('stat-fellowships-completed').textContent = state.metrics.fellowshipsCompleted;
+      document.getElementById('stat-mentor-sessions').textContent = state.metrics.mentorSessions;
+      document.getElementById('stat-conversion-rate').textContent = `${state.metrics.conversionRate}%`;
+      document.getElementById('stat-partner-companies').textContent = state.metrics.partnerCompanies;
+      document.getElementById('overview-cand-name').textContent = state.candidate.name;
+      document.getElementById('badge-fellowship-count').textContent = state.fellowships.length;
+
+      const listEl = document.getElementById('pipeline-summary-list');
+      listEl.innerHTML = state.candidate.appliedFellowships.map(app => {
+        const isCompleted = app.status.includes('Completed');
+        const badgeStyle = isCompleted
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          : 'bg-amber-100 text-amber-800 border-amber-200';
+        return `
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-slate-900">${app.title}</p>
+              <p class="text-xs text-slate-500">${app.company} • ${app.duration} • ${app.date}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${badgeStyle} self-start sm:self-auto">
+              ${app.status}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Filter & Render View 2: Micro-Fellowships
+    function setDomainFilter(domain) {
+      state.domainFilter = domain;
+      document.querySelectorAll('.domain-btn').forEach(btn => {
+        if (btn.dataset.domain === domain) {
+          btn.className = 'domain-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white transition';
+        } else {
+          btn.className = 'domain-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderFellowships();
+    }
+
+    function renderFellowships() {
+      const searchVal = (document.getElementById('fellowship-search')?.value || '').toLowerCase().trim();
+      const appliedIds = new Set(state.candidate.appliedFellowships.map(a => a.id));
+
+      const filtered = state.fellowships.filter(f => {
+        const matchesDomain = state.domainFilter === 'All' || f.domain === state.domainFilter;
+        const matchesQuery =
+          !searchVal ||
+          f.title.toLowerCase().includes(searchVal) ||
+          f.company.toLowerCase().includes(searchVal) ||
+          f.location.toLowerCase().includes(searchVal) ||
+          f.skills.some(s => s.toLowerCase().includes(searchVal));
+        return matchesDomain && matchesQuery;
+      });
+
+      const grid = document.getElementById('fellowships-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-sm font-semibold text-slate-700">No micro-fellowships match your current filter.</p>
+            <button onclick="setDomainFilter('All')" class="mt-3 text-xs font-bold text-teal-700 underline">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(f => {
+        const isApplied = appliedIds.has(f.id);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-800">${f.domain}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800 border border-teal-200">
+                  ${f.conversionChance}
+                </span>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">${f.title}</h3>
+                <p class="text-xs font-semibold text-teal-700 mt-0.5">${f.company} • <span class="text-slate-500 font-normal">${f.location}</span></p>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <strong class="text-slate-800">Scoped Deliverable:</strong> ${f.deliverable}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${f.skills.map(s => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-700">${s}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] text-slate-400 block">Paid Stipend • Duration</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-900">${f.stipend} <span class="text-slate-400 font-normal">/ ${f.duration}</span></span>
+              </div>
+
+              ${isApplied
+                ? `<span class="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">✓ Pitch Submitted</span>`
+                : `<button onclick="openApplyModal('${f.id}')" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold shadow-sm transition">Apply & Submit Pitch</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Apply Modal Logic
+    function openApplyModal(felId) {
+      const fel = state.fellowships.find(f => f.id === felId);
+      if (!fel) return;
+      document.getElementById('apply-fellowship-id').value = fel.id;
+      document.getElementById('apply-modal-title').textContent = fel.title;
+      document.getElementById('apply-modal-company').textContent = `${fel.company} (${fel.location})`;
+      document.getElementById('apply-modal-stipend').textContent = `${fel.stipend} • ${fel.duration}`;
+      document.getElementById('apply-pitch-text').value = '';
+      document.getElementById('modal-apply').classList.remove('hidden');
+    }
+
+    document.getElementById('apply-fellowship-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const felId = document.getElementById('apply-fellowship-id').value;
+      const fel = state.fellowships.find(f => f.id === felId);
+      if (!fel) return;
+
+      state.candidate.appliedFellowships.unshift({
+        id: fel.id,
+        title: fel.title,
+        company: fel.company,
+        duration: fel.duration,
+        status: "Pitch Submitted • Host Review",
+        date: "Nov 28, 2026"
+      });
+
+      closeModal('modal-apply');
+      renderFellowships();
+      renderOverview();
+      triggerToast(`Pitch submitted to ${fel.company}! Added to your active pipeline.`);
+    });
+
+    // Employer Post Fellowship Logic
+    document.getElementById('post-fellowship-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-fel-title').value.trim();
+      const company = document.getElementById('new-fel-company').value.trim();
+      const domain = document.getElementById('new-fel-domain').value;
+      const duration = document.getElementById('new-fel-duration').value;
+      const stipend = document.getElementById('new-fel-stipend').value.trim();
+      const deliverable = document.getElementById('new-fel-deliverable').value.trim();
+      const skillsRaw = document.getElementById('new-fel-skills').value.trim();
+
+      const newFel = {
+        id: 'fel-' + Date.now(),
+        title,
+        company,
+        location: "Nairobi / Hybrid",
+        domain,
+        duration,
+        stipend,
+        conversionChance: "New Partner Sprint",
+        deliverable,
+        skills: skillsRaw.split(',').map(s => s.trim()).filter(Boolean)
+      };
+
+      state.fellowships.unshift(newFel);
+      state.metrics.partnerCompanies += 1;
+
+      document.getElementById('post-fellowship-form').reset();
+      closeModal('modal-post-fellowship');
+      renderOverview();
+      renderFellowships();
+      triggerToast(`Published "${title}" for ${company}!`, 'amber');
+      navigateTo('fellowships');
+    });
+
+    // Render View 3: Mentorship Directory
+    function renderMentors() {
+      const grid = document.getElementById('mentors-grid');
+      grid.innerHTML = state.mentors.map(m => {
+        const initials = m.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-start gap-3.5">
+                <div class="w-12 h-12 rounded-xl bg-slate-900 text-teal-400 font-extrabold flex items-center justify-center text-sm shrink-0">
+                  ${initials}
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">${m.name}</h3>
+                  <p class="text-xs font-semibold text-teal-700">${m.role}</p>
+                  <p class="text-xs text-slate-500">${m.company} • ${m.location}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${m.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-900 border border-amber-200/70">${t}</span>`).join('')}
+              </div>
+
+              <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 flex items-center justify-between">
+                <span><strong>${m.sessionsGiven}</strong> sessions completed</span>
+                <span class="text-emerald-700 font-semibold">● ${m.availability}</span>
+              </div>
+            </div>
+
+            <button onclick="openMentorModal('${m.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+              Book 1-on-1 & Request Endorsement
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openMentorModal(mentorId) {
+      const mentor = state.mentors.find(m => m.id === mentorId);
+      if (!mentor) return;
+      document.getElementById('mentor-modal-id').value = mentor.id;
+      document.getElementById('mentor-modal-name').textContent = `Session with ${mentor.name}`;
+      document.getElementById('mentor-modal-role').textContent = `${mentor.role} at ${mentor.company} (${mentor.domain})`;
+      document.getElementById('modal-mentor').classList.remove('hidden');
+    }
+
+    document.getElementById('book-mentor-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const mentorId = document.getElementById('mentor-modal-id').value;
+      const topic = document.getElementById('mentor-session-topic').value;
+      const shouldEndorse = document.getElementById('mentor-request-endorsement').checked;
+      const mentor = state.mentors.find(m => m.id === mentorId);
+      if (!mentor) return;
+
+      mentor.sessionsGiven += 1;
+      state.metrics.mentorSessions += 1;
+
+      if (shouldEndorse) {
+        state.candidate.endorsements.unshift({
+          mentorName: mentor.name,
+          mentorTitle: `${mentor.role} • ${mentor.company}`,
+          topic: topic,
+          quote: mentor.endorsementText
+        });
+      }
+
+      closeModal('modal-mentor');
+      renderMentors();
+      renderOverview();
+      if (shouldEndorse) {
+        triggerToast(`Session booked & Peer Endorsement from ${mentor.name} added to your Passport!`, 'amber');
+        navigateTo('passport');
+      } else {
+        triggerToast(`1-on-1 mentorship session booked with ${mentor.name}!`);
+      }
+    });
+
+    // Render View 4: Candidate Local Experience Passport
+    function renderPassport() {
+      const c = state.candidate;
+      document.getElementById('dossier-name').textContent = c.name;
+      document.getElementById('dossier-role').textContent = c.role;
+      document.getElementById('dossier-location').textContent = c.location;
+      document.getElementById('dossier-exp').textContent = c.experience;
+      document.getElementById('dossier-bio').textContent = c.bio;
+
+      document.getElementById('dossier-sprint-count').textContent = c.completedSprints.length;
+      document.getElementById('dossier-endorsement-count').textContent = c.endorsements.length;
+
+      // Render skill pills
+      document.getElementById('dossier-skills').innerHTML = c.skills.map(skill =>
+        `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">${skill}</span>`
+      ).join('');
+
+      // Render Completed Sprints
+      document.getElementById('dossier-fellowships-list').innerHTML = c.completedSprints.map(sp => `
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h4 class="text-sm sm:text-base font-bold text-slate-900">${sp.title}</h4>
+            <span class="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full self-start sm:self-auto">
+              ✓ Supervisor Verified
+            </span>
+          </div>
+          <p class="text-xs font-semibold text-slate-600">${sp.company} • ${sp.duration}</p>
+          <blockquote class="text-xs sm:text-sm text-slate-700 italic border-l-2 border-teal-500 pl-3 py-0.5">
+            "${sp.quote}"
+          </blockquote>
+          <p class="text-[11px] font-semibold text-slate-500 pt-1">Signed off by: <span class="text-slate-800">${sp.supervisor}</span></p>
+        </div>
+      `).join('');
+
+      // Render Mentor Endorsements
+      document.getElementById('dossier-endorsements-list').innerHTML = c.endorsements.map(end => `
+        <div class="bg-amber-50/50 rounded-xl p-4 border border-amber-200/80 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-900">${end.mentorName}</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded">Peer Endorsed</span>
+          </div>
+          <p class="text-[11px] font-medium text-slate-600">${end.mentorTitle}</p>
+          <p class="text-xs text-slate-700 leading-relaxed">"${end.quote}"</p>
+          <p class="text-[10px] font-semibold text-teal-800">Focus: ${end.topic}</p>
+        </div>
+      `).join('');
+    }
+
+    // Inline Profile Edit Toggle & Save
+    function toggleEditProfilePanel() {
+      const panel = document.getElementById('edit-profile-panel');
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        document.getElementById('edit-name').value = state.candidate.name;
+        document.getElementById('edit-role').value = state.candidate.role;
+        document.getElementById('edit-location').value = state.candidate.location;
+        document.getElementById('edit-exp').value = state.candidate.experience;
+        document.getElementById('edit-skills').value = state.candidate.skills.join(', ');
+        document.getElementById('edit-bio').value = state.candidate.bio;
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('profile-edit-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      state.candidate.name = document.getElementById('edit-name').value.trim();
+      state.candidate.role = document.getElementById('edit-role').value.trim();
+      state.candidate.location = document.getElementById('edit-location').value.trim();
+      state.candidate.experience = document.getElementById('edit-exp').value.trim();
+      state.candidate.skills = document.getElementById('edit-skills').value.split(',').map(s => s.trim()).filter(Boolean);
+      state.candidate.bio = document.getElementById('edit-bio').value.trim();
+
+      toggleEditProfilePanel();
+      renderPassport();
+      renderOverview();
+      triggerToast("Candidate Local Experience Passport updated!");
+    });
+
+    // Copy Shareable Employer Link
+    function copyPassportUrl() {
+      const url = document.getElementById('dossier-share-url').textContent;
+      const temp = document.createElement('input');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        triggerToast("Employer verification link copied to clipboard!");
+      } catch (err) {
+        triggerToast("Share link: " + url);
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderOverview();
+      renderFellowships();
+      renderMentors();
+      renderPassport();
+    });
+  </script>
+</body>
+</html>
